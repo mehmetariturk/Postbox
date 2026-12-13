@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Postbox.Context;
 using Postbox.Entities;
+using Postbox.Services.Abstract;
+using Postbox.Services.Concrete;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,8 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
 {
     options.User.RequireUniqueEmail = true;
 }).AddEntityFrameworkStores<PostboxContext>();
+
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 var app = builder.Build();
 
