@@ -1,7 +1,17 @@
+using Microsoft.AspNetCore.Identity;
+using Postbox.Context;
+using Postbox.Entities;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<PostboxContext>();
+builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+}).AddEntityFrameworkStores<PostboxContext>();
 
 var app = builder.Build();
 
