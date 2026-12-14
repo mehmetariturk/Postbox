@@ -104,7 +104,12 @@ namespace Postbox.Controllers
         {
             AppUser? appUser = await _userManager.FindByEmailAsync(email);
 
-            if (appUser == null || appUser.EmailConfirmed)
+            if (appUser == null)
+            {
+                return RedirectToAction("SignUp");
+            }
+
+            if (appUser.EmailConfirmed)
             {
                 return RedirectToAction("SignIn", "Login");
             }
