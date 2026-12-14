@@ -13,6 +13,7 @@ builder.Services.AddDbContext<PostboxContext>();
 builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
 {
     options.User.RequireUniqueEmail = true;
+    options.SignIn.RequireConfirmedEmail = true;
 }).AddEntityFrameworkStores<PostboxContext>();
 
 builder.Services.AddScoped<IEmailService, EmailService>();
@@ -29,6 +30,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
