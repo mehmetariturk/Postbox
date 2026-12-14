@@ -98,5 +98,25 @@ namespace Postbox.Controllers
             await _userManager.UpdateAsync(appUser);
             return RedirectToAction("SignIn", "Login");
         }
+
+        [HttpPost]
+        public async Task<IActionResult> ResendCode(string email)
+        {
+            AppUser? appUser = await _userManager.FindByEmailAsync(email);
+
+            if (appUser == null || appUser.EmailConfirmed)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            appUser.ValidCode = RandomNumberGenerator.GetInt32(100000, 1000000);
+            appUser.ValidCodeExpireDate = DateTime.Now.AddMinutes(5);
+            await _userManager.UpdateAsync(appUser);
+
+            await _emailService.SendValidationCodeAsync(appUser);
+
+            TempData["CodeSent"] = "A new code has been sent to your email.";
+            return RedirectToAction("ConfirmMail", new { email = appUser.Email });
+        }
     }
 }

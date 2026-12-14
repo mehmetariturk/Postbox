@@ -8,6 +8,11 @@
     <h1>Verify your email</h1>
     <p>We sent a 6-digit code to <b>@Model.Email</b>. Enter it below.</p>
 
+    @if (TempData["CodeSent"] != null)
+    {
+        <div class="alert alert-success">@TempData["CodeSent"]</div>
+    }
+
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <input type="hidden" asp-for="Email" />
@@ -20,4 +25,10 @@
         <span>Wrong email? <a asp-action="SignUp">Sign up again</a></span>
         <button type="submit" class="btn btn-coral">Verify</button>
     </div>
+</form>
+
+<form asp-action="ResendCode" method="post" class="resend-form">
+    <input type="hidden" name="email" value="@Model.Email" />
+    <span>Didn't get the code?</span>
+    <button type="submit" class="btn btn-link p-0">Resend code</button>
 </form>
