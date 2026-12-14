@@ -58,5 +58,45 @@ namespace Postbox.Controllers
             }
             return View(userRegisterViewModel);
         }
+
+        [HttpGet]
+        public IActionResult ConfirmMail(string email)
+        {
+            ConfirmMailViewModel confirmMailViewModel = new ConfirmMailViewModel()
+            {
+                Email = email
+            };
+            return View(confirmMailViewModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ConfirmMail(ConfirmMailViewModel confirmMailViewModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(confirmMailViewModel);
+            }
+
+            AppUser? appUser = await _userManager.FindByEmailAsync(confirmMailViewModel.Email);
+
+            if (appUser == null || appUser.ValidCode.ToString() != confirmMailViewModel.Code)
+            {
+                ModelState.AddModelError("", "The code is incorrect or the email is invalid.");
+                return View(confirmMailViewModel);
+            }
+
+            if (appUser.ValidCodeExpireDate < DateTime.Now)
+            {
+                ModelState.AddModelError("", "The code has expired. Request a new one.");
+                return View(confirmMailViewModel);
+            }
+
+            appUser.EmailConfirmed = true;
+            appUser.ValidCode = null;
+            appUser.ValidCodeExpireDate = null;
+
+            await _userManager.UpdateAsync(appUser);
+            return RedirectToAction("SignIn", "Login");
+        }
     }
 }
