@@ -1,11 +1,13 @@
 ﻿@model UserRegisterViewModel
 @{
     ViewData["Title"] = "Sign up";
+    ViewData["Illustration"] = "register";
     Layout = "~/Views/AccountLayout/Index.cshtml";
 }
 
 <form asp-action="SignUp" method="post">
     <h1>Create your account</h1>
+    <p class="subtitle">Join Postbox and keep every conversation in one place.</p>
 
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
@@ -42,8 +44,7 @@
         </div>
     </div>
 
-    <div class="form-footer">
-        <span>Already registered? <a asp-controller="Login" asp-action="SignIn">Sign in</a></span>
-        <button type="submit" class="btn btn-coral">Sign up</button>
-    </div>
+    <button type="submit" class="btn btn-coral">Sign up</button>
+
+    <p class="form-alt">Already a member? <a asp-controller="Login" asp-action="SignIn">Sign in</a></p>
 </form>

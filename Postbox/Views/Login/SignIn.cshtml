@@ -1,35 +1,37 @@
 ﻿@model UserLoginViewModel
 @{
     ViewData["Title"] = "Sign in";
+    ViewData["Illustration"] = "login";
     Layout = "~/Views/AccountLayout/Index.cshtml";
 }
 
 <form asp-action="SignIn" method="post">
-    <h1>Sign in to Postbox</h1>
+    <h1>Welcome back!</h1>
+    <p class="subtitle">Sign in to pick up where you left off. Your inbox is waiting.</p>
 
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="row g-3">
         <div class="col-12">
             <label asp-for="Username" class="form-label"></label>
-            <input asp-for="Username" class="form-control" autocomplete="username" />
+            <input asp-for="Username" class="form-control" placeholder="Enter your username" autocomplete="username" />
             <span asp-validation-for="Username" class="text-danger"></span>
         </div>
         <div class="col-12">
             <label asp-for="Password" class="form-label"></label>
-            <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" />
+            <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" />
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
-        <div class="col-12">
-            <div class="form-check">
-                <input asp-for="RememberMe" class="form-check-input" />
+        <div class="col-12 form-options">
+            <div class="form-check form-switch">
+                <input asp-for="RememberMe" class="form-check-input" role="switch" />
                 <label asp-for="RememberMe" class="form-check-label">Remember me</label>
             </div>
+            <a asp-action="ForgotPassword">Forgot password?</a>
         </div>
     </div>
 
-    <div class="form-footer">
-        <span>Don't have an account? <a asp-controller="Register" asp-action="SignUp">Sign up</a></span>
-        <button type="submit" class="btn btn-coral">Sign in</button>
-    </div>
+    <button type="submit" class="btn btn-coral">Sign in</button>
+
+    <p class="form-alt">Not a member? <a asp-controller="Register" asp-action="SignUp">Create an account</a></p>
 </form>

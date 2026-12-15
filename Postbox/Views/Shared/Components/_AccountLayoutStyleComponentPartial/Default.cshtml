@@ -2,10 +2,10 @@
     body {
         display: flex;
         min-height: 100vh;
-        padding: 24px 16px;
+        padding: 40px 20px;
         font-family: "Inter", "Segoe UI", sans-serif;
-        color: #17302E;
-        background: #E4EFEC;
+        color: #12323A;
+        background: #DDF0F4;
     }
 
     .background {
@@ -16,91 +16,176 @@
         height: 100%;
     }
 
-    .register-form {
+    .account-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         width: 100%;
-        max-width: 480px;
+        max-width: 1180px;
+        min-height: 680px;
         margin: auto;
-        padding: 32px 36px;
-        background: #fff;
-        border-radius: 10px;
+        background: #FBFEFF;
+        border-radius: 24px;
+        box-shadow: 0 30px 80px -30px rgba(18, 50, 58, .35);
+    }
+
+    .account-art {
+        display: flex;
+        flex-direction: column;
+        padding: 36px 44px;
     }
 
     .brand {
         display: flex;
         align-items: center;
-        gap: 9px;
-        margin-bottom: 26px;
+        gap: 10px;
+        font-family: "Poppins", sans-serif;
+        font-size: 19px;
         font-weight: 700;
-        color: #1E6B66;
+        color: #0E8FA8;
     }
 
-    .register-form h1 {
-        margin-bottom: 20px;
-        font-size: 25px;
-        font-weight: 700;
+    .illustration {
+        width: 100%;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .account-form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 56px 80px 48px 40px;
+    }
+
+        .account-form h1 {
+            margin-bottom: 10px;
+            text-align: center;
+            font-family: "Poppins", sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: #0B4A5C;
+        }
+
+    .subtitle {
+        max-width: 420px;
+        margin: 0 auto 30px;
+        text-align: center;
+        font-size: 15px;
+        line-height: 1.55;
+        color: #47646B;
     }
 
     .form-label {
-        margin-bottom: 5px;
-        font-size: 14px;
+        margin-bottom: 6px;
+        font-size: 13px;
         font-weight: 500;
-        color: #37504D;
+        color: #2F4F57;
     }
 
     .form-control {
-        height: 42px;
-        background: #F3F7F6;
-        border-color: #D5E0DD;
+        height: 48px;
+        padding: 0 16px;
+        border: 1.5px solid #C2DAE1;
+        border-radius: 10px;
     }
 
-        .form-control:focus {
-            border-color: #1E6B66;
-            box-shadow: 0 0 0 3px #CFE3E0;
+        .form-control:focus,
+        .form-check-input:focus {
+            border-color: #0E8FA8;
+            box-shadow: 0 0 0 3px #CDEBF1;
+        }
+
+    .form-check-input:checked {
+        background-color: #0E8FA8;
+        border-color: #0E8FA8;
+    }
+
+    .form-options {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13.5px;
+        color: #2F4F57;
+    }
+
+        .form-options a {
+            font-weight: 600;
+            color: #0E8FA8;
+            text-decoration: none;
         }
 
     .text-danger {
         font-size: 13px;
     }
 
-    .form-footer {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        align-items: center;
-        justify-content: space-between;
+    .btn-coral {
+        --bs-btn-color: #fff;
+        --bs-btn-bg: #F26B45;
+        --bs-btn-border-color: #F26B45;
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: #E05A35;
+        --bs-btn-hover-border-color: #E05A35;
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #D24F2B;
+        --bs-btn-active-border-color: #D24F2B;
+        width: 100%;
+        height: 52px;
         margin-top: 24px;
-        font-size: 14px;
-        color: #566A67;
-    }
-
-        .form-footer a {
-            color: #1E6B66;
-            font-weight: 600;
-        }
-
-    .btn-coral,
-    .btn-coral:hover {
-        height: 44px;
-        padding: 0 26px;
-        color: #3A1206;
-        background: #FF8A66;
+        border-radius: 10px;
+        font-size: 15.5px;
         font-weight: 600;
+        box-shadow: 0 10px 22px -10px rgba(242, 107, 69, .7);
     }
 
-        .btn-coral:hover {
-            background: #F97A54;
+    .form-alt {
+        margin-top: 24px;
+        text-align: center;
+        font-size: 14px;
+        color: #47646B;
+    }
+
+        .form-alt a {
+            font-weight: 600;
+            color: #F26B45;
+            text-decoration: none;
         }
 
     .resend-form {
-        margin-top: 14px;
+        margin-top: 12px;
+        text-align: center;
         font-size: 14px;
-        color: #566A67;
+        color: #47646B;
     }
 
         .resend-form .btn-link {
             font-size: 14px;
             font-weight: 600;
-            color: #1E6B66;
+            color: #0E8FA8;
+            text-decoration: none;
             vertical-align: baseline;
         }
+
+    @@media (max-width: 991.98px) {
+        .account-card {
+            grid-template-columns: 1fr;
+            max-width: 560px;
+            min-height: 0;
+        }
+
+        .account-art {
+            padding: 28px 32px 0;
+        }
+
+        .illustration {
+            display: none;
+        }
+
+        .account-form {
+            padding: 28px 32px 40px;
+        }
+
+            .account-form h1 {
+                font-size: 30px;
+            }
+    }
 </style>
