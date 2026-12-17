@@ -1,0 +1,11 @@
+﻿<header class="app-navbar">
+    <form class="navbar-search" role="search">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="Search mail" aria-label="Search mail" />
+    </form>
+
+    <div class="navbar-user">
+        @User.Identity?.Name
+        <span class="user-avatar">@User.Identity?.Name?[..1].ToUpper()</span>
+    </div>
+</header>

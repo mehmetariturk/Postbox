@@ -1,0 +1,199 @@
+﻿<style>
+    body {
+        display: flex;
+        gap: 22px;
+        min-height: 100vh;
+        padding: 22px;
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: #12323A;
+        background: #DDF0F4;
+    }
+
+    .app-sidebar {
+        position: sticky;
+        top: 22px;
+        display: flex;
+        flex-direction: column;
+        flex: none;
+        width: 262px;
+        height: calc(100vh - 44px);
+        padding: 26px 18px;
+        background: #FBFEFF;
+        border-radius: 22px;
+        box-shadow: 0 20px 60px -30px rgba(18, 50, 58, .35);
+    }
+
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 8px 24px;
+        font-family: "Poppins", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        color: #0E8FA8;
+    }
+
+    .btn-compose {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 48px;
+        margin-bottom: 22px;
+        border-radius: 12px;
+        font-weight: 600;
+        color: #fff;
+        background: #F26B45;
+        box-shadow: 0 10px 22px -10px rgba(242, 107, 69, .7);
+        text-decoration: none;
+    }
+
+        .btn-compose:hover {
+            color: #fff;
+            background: #E05A35;
+        }
+
+    .sidebar-menu {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 11px;
+        font-size: 14.5px;
+        font-weight: 500;
+        color: #2F4F57;
+        text-decoration: none;
+    }
+
+        .sidebar-link i {
+            font-size: 18px;
+        }
+
+        .sidebar-link:hover {
+            color: #0B4A5C;
+            background: #EEF8FA;
+        }
+
+        .sidebar-link.active {
+            font-weight: 600;
+            color: #0B4A5C;
+            background: #DCF1F6;
+        }
+
+    .sidebar-count {
+        margin-left: auto;
+        padding: 2px 9px;
+        border-radius: 20px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #fff;
+        background: #0E8FA8;
+    }
+
+    .sidebar-heading {
+        margin: 22px 14px 8px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: #86A0A6;
+    }
+
+    .label-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .app-main {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        background: #FBFEFF;
+        border-radius: 22px;
+        box-shadow: 0 20px 60px -30px rgba(18, 50, 58, .35);
+    }
+
+    .app-navbar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 28px;
+        border-bottom: 1px solid #E3F0F3;
+    }
+
+    .navbar-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        max-width: 520px;
+        height: 46px;
+        padding: 0 16px;
+        border: 1.5px solid #CDE2E8;
+        border-radius: 12px;
+        color: #91A9AF;
+        background: #fff;
+    }
+
+        .navbar-search:focus-within {
+            border-color: #0E8FA8;
+            box-shadow: 0 0 0 3px #CDEBF1;
+        }
+
+        .navbar-search input {
+            flex: 1;
+            border: 0;
+            outline: 0;
+            font-size: 14.5px;
+            color: #12323A;
+            background: transparent;
+        }
+
+    .navbar-user {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-left: auto;
+        font-size: 14.5px;
+        font-weight: 600;
+    }
+
+    .user-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-weight: 600;
+        color: #fff;
+        background: #0E8FA8;
+    }
+
+    .app-content {
+        flex: 1;
+        padding: 24px 28px;
+    }
+
+    @@media (max-width: 991.98px) {
+        body {
+            flex-direction: column;
+        }
+
+        .app-sidebar {
+            position: static;
+            width: auto;
+            height: auto;
+        }
+    }
+</style>

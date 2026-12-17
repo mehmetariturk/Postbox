@@ -1,0 +1,33 @@
+﻿<aside class="app-sidebar">
+    <div class="sidebar-brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#0E8FA8" />
+            <rect x="7.5" y="10" width="17" height="12.5" rx="2" fill="none" stroke="#fff" stroke-width="1.8" />
+            <path d="M8.5 11.5L16 17L23.5 11.5" fill="none" stroke="#fff" stroke-width="1.8" />
+            <circle cx="24.5" cy="9.5" r="3.5" fill="#F26B45" stroke="#0E8FA8" stroke-width="1.5" />
+        </svg>
+        Postbox
+    </div>
+
+    <a asp-controller="Message" asp-action="CreateMessage" class="btn-compose">
+        <i class="bi bi-plus-lg"></i>New message
+    </a>
+
+    <nav>
+        <ul class="sidebar-menu">
+            <li><a asp-controller="Message" asp-action="Inbox" class="sidebar-link active"><i class="bi bi-inbox"></i>Inbox<span class="sidebar-count">4</span></a></li>
+            <li><a asp-controller="Message" asp-action="Starred" class="sidebar-link"><i class="bi bi-star"></i>Starred</a></li>
+            <li><a asp-controller="Message" asp-action="Sendbox" class="sidebar-link"><i class="bi bi-send"></i>Sent</a></li>
+            <li><a asp-controller="Message" asp-action="Drafts" class="sidebar-link"><i class="bi bi-pencil"></i>Drafts</a></li>
+            <li><a asp-controller="Message" asp-action="Trash" class="sidebar-link"><i class="bi bi-trash3"></i>Trash</a></li>
+            <li><a asp-controller="Dashboard" asp-action="Index" class="sidebar-link"><i class="bi bi-bar-chart"></i>Dashboard</a></li>
+        </ul>
+
+        <div class="sidebar-heading">Labels</div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="sidebar-link"><span class="label-dot" style="background:#0E8FA8"></span>Work</a></li>
+            <li><a href="#" class="sidebar-link"><span class="label-dot" style="background:#F26B45"></span>Personal</a></li>
+            <li><a href="#" class="sidebar-link"><span class="label-dot" style="background:#E8B33D"></span>Family</a></li>
+        </ul>
+    </nav>
+</aside>
