@@ -16,6 +16,11 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
     options.SignIn.RequireConfirmedEmail = true;
 }).AddEntityFrameworkStores<PostboxContext>();
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Login/SignIn";
+});
+
 builder.Services.AddScoped<IEmailService, EmailService>();
 
 var app = builder.Build();
