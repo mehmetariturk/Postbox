@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Postbox.ViewComponents
+namespace Postbox.ViewComponents.AccountLayoutViewComponents
 {
-    public class _AccountLayoutStyleComponentPartial : ViewComponent
+    public class _AccountLayoutScriptsComponentPartial : ViewComponent
     {
         public IViewComponentResult Invoke()
         {
