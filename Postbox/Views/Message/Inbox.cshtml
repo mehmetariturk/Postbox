@@ -1,7 +1,32 @@
-﻿@{
+﻿@using System.Globalization
+@model List<Postbox.Entities.Message>
+
+@{
     ViewData["Title"] = "Inbox";
     Layout = "~/Views/MessageLayout/Index.cshtml";
 }
 
-<h1>Inbox</h1>
-<p>Messages will be listed here.</p>
+<div class="inbox-header">
+    <h1>Inbox</h1>
+    <span class="inbox-count">@Model.Count(x => !x.IsRead) unread</span>
+</div>
+
+<div class="mail-list">
+    @foreach (var message in Model)
+    {
+        var category = message.Category.CategoryName.ToLower();
+
+        <a href="#" class="mail-row @(message.IsRead ? "" : "unread")">
+            <span class="mail-dot"></span>
+            <span class="mail-avatar avatar-@category">@message.SenderEmail[..1].ToUpper()</span>
+            <span class="mail-sender">@message.SenderEmail</span>
+            <span class="mail-text">
+                <span class="mail-subject">@message.Subject</span>
+                <span class="mail-snippet"> @message.MessageDetail</span>
+            </span>
+            <span class="mail-tag tag-@category">@message.Category.CategoryName</span>
+            <span class="mail-date">@message.SendDate.ToString("MMM d", CultureInfo.InvariantCulture)</span>
+        </a>
+    }
+</div>
+
