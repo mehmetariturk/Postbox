@@ -6,6 +6,11 @@
     Layout = "~/Views/MessageLayout/Index.cshtml";
 }
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
 <div class="inbox-header">
     <h1>Inbox</h1>
     <span class="inbox-count">@Model.Count(x => !x.IsRead) unread</span>

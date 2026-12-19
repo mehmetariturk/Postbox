@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Postbox.Context;
 using Postbox.Entities;
+using Postbox.Models;
 
 namespace Postbox.Controllers
 {
@@ -27,7 +29,7 @@ namespace Postbox.Controllers
             {
                 return RedirectToAction("SignIn", "Login");
             }
-            
+
             var messages = await _context.Messages.Include(x => x.Category).Where(x => x.ReceiverEmail == user.Email).OrderByDescending(x => x.SendDate).ToListAsync();
             return View(messages);
         }
@@ -38,7 +40,7 @@ namespace Postbox.Controllers
 
             if (user == null)
             {
-                return RedirectToAction("SignIn", "Login"); 
+                return RedirectToAction("SignIn", "Login");
             }
 
             var message = await _context.Messages.Include(x => x.Category).FirstOrDefaultAsync(x => x.MessageId == id && x.ReceiverEmail == user.Email);
@@ -55,6 +57,69 @@ namespace Postbox.Controllers
             }
 
             return View(message);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreateMessage()
+        {
+            await LoadCategories();
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateMessage(CreateMessageViewModel createMessageViewModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadCategories();
+                return View(createMessageViewModel);
+            }
+
+            var receiver = await _userManager.FindByEmailAsync(createMessageViewModel.ReceiverEmail);
+
+            if (receiver == null)
+            {
+                ModelState.AddModelError("ReceiverEmail", "No user found with the provided email address.");
+                await LoadCategories();
+                return View(createMessageViewModel);
+            }
+
+            var sender = await _userManager.GetUserAsync(User);
+
+            if (sender == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var message = new Message
+            {
+                SenderEmail = sender.Email,
+                ReceiverEmail = receiver.Email,
+                Subject = createMessageViewModel.Subject,
+                MessageDetail = createMessageViewModel.MessageDetail,
+                CategoryId = createMessageViewModel.CategoryId,
+                SendDate = DateTime.Now,
+                IsRead = false
+            };
+
+            _context.Messages.Add(message);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Message sent";
+            return RedirectToAction("Inbox");
+        }
+
+        private async Task LoadCategories()
+        {
+            var categories = await _context.Categories.ToListAsync();
+
+            ViewBag.Categories = categories.Select(x => new SelectListItem
+            {
+                Text = x.CategoryName,
+                Value = x.CategoryId.ToString()
+            }).ToList();
         }
     }
 }

@@ -1,0 +1,52 @@
+﻿@model Postbox.Models.CreateMessageViewModel
+
+@{
+    ViewData["Title"] = "New message";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="detail-card">
+    <div class="detail-toolbar">
+        <a asp-action="Inbox" title="Back to inbox"><i class="bi bi-arrow-left"></i></a>
+    </div>
+
+    <form asp-action="CreateMessage" method="post" class="compose-form">
+        <h1>New message</h1>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="ReceiverEmail" class="form-label">To</label>
+                <input asp-for="ReceiverEmail" class="form-control" placeholder="name@example.com" />
+                <span asp-validation-for="ReceiverEmail" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="CategoryId" class="form-label">Category</label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                    <option value="0">Select a category</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Subject" class="form-label">Subject</label>
+                <input asp-for="Subject" class="form-control" />
+                <span asp-validation-for="Subject" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="MessageDetail" class="form-label">Message</label>
+                <textarea asp-for="MessageDetail" class="form-control" rows="10"></textarea>
+                <span asp-validation-for="MessageDetail" class="text-danger"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-send"><i class="bi bi-send"></i>Send</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
