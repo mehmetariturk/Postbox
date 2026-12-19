@@ -1,0 +1,35 @@
+﻿@using System.Globalization
+@model Postbox.Entities.Message
+
+@{
+    ViewData["Title"] = Model.Subject;
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+
+    var category = Model.Category.CategoryName.ToLower();
+}
+
+<div class="detail-card">
+    <div class="detail-toolbar">
+        <a asp-action="Inbox" title="Back to inbox"><i class="bi bi-arrow-left"></i></a>
+        <span class="detail-date">@Model.SendDate.ToString("MMM d, yyyy, HH:mm", CultureInfo.InvariantCulture)</span>
+    </div>
+
+    <div class="detail-content">
+        <span class="mail-tag tag-@category">@Model.Category.CategoryName</span>
+        <h1>@Model.Subject</h1>
+
+        <div class="detail-meta">
+            <span class="mail-avatar avatar-@category">@Model.SenderEmail[..1].ToUpper()</span>
+            <div>
+                <div class="detail-from">@Model.SenderEmail</div>
+                <div class="detail-to">to me</div>
+            </div>
+        </div>
+
+        <div class="detail-body">@Model.MessageDetail</div>
+    </div>
+
+    <div class="detail-footer">
+        <a href="#" class="btn-reply"><i class="bi bi-reply"></i>Reply</a>
+    </div>
+</div>

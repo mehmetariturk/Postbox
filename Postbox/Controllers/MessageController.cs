@@ -31,5 +31,30 @@ namespace Postbox.Controllers
             var messages = await _context.Messages.Include(x => x.Category).Where(x => x.ReceiverEmail == user.Email).OrderByDescending(x => x.SendDate).ToListAsync();
             return View(messages);
         }
+
+        public async Task<IActionResult> MessageDetail(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login"); 
+            }
+
+            var message = await _context.Messages.Include(x => x.Category).FirstOrDefaultAsync(x => x.MessageId == id && x.ReceiverEmail == user.Email);
+
+            if (message == null)
+            {
+                return NotFound();
+            }
+
+            if (!message.IsRead)
+            {
+                message.IsRead = true;
+                await _context.SaveChangesAsync();
+            }
+
+            return View(message);
+        }
     }
 }

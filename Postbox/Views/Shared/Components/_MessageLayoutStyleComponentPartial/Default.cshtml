@@ -346,4 +346,113 @@
     .avatar-family {
         background: #E8B33D;
     }
+
+    .detail-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        overflow: hidden;
+        border: 1px solid #E3F0F3;
+        border-radius: 16px;
+        background: #fff;
+    }
+
+    .detail-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 20px;
+        border-bottom: 1px solid #EEF6F8;
+    }
+
+        .detail-toolbar a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            font-size: 18px;
+            color: #47646B;
+            text-decoration: none;
+        }
+
+            .detail-toolbar a:hover {
+                color: #0B4A5C;
+                background: #EEF8FA;
+            }
+
+    .detail-date {
+        margin-left: auto;
+        font-size: 13.5px;
+        color: #86A0A6;
+    }
+
+    .detail-content {
+        flex: 1;
+        padding: 30px 40px;
+    }
+
+        .detail-content h1 {
+            margin: 12px 0 0;
+            font-family: "Poppins", sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #0B4A5C;
+        }
+
+    .detail-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 26px 0 28px;
+    }
+
+        .detail-meta .mail-avatar {
+            width: 46px;
+            height: 46px;
+            font-size: 17px;
+        }
+
+    .detail-from {
+        font-size: 15px;
+        font-weight: 600;
+        color: #12323A;
+    }
+
+    .detail-to {
+        font-size: 13.5px;
+        color: #86A0A6;
+    }
+
+    .detail-body {
+        max-width: 760px;
+        font-size: 15.5px;
+        line-height: 1.75;
+        color: #2F4F57;
+        white-space: pre-line;
+    }
+
+    .detail-footer {
+        padding: 18px 40px 26px;
+    }
+
+    .btn-reply {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 22px;
+        border: 1.5px solid #C2DAE1;
+        border-radius: 11px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #0B4A5C;
+        text-decoration: none;
+    }
+
+        .btn-reply:hover {
+            border-color: #0E8FA8;
+            color: #0E8FA8;
+        }
 </style>

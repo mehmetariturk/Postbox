@@ -16,7 +16,7 @@
     {
         var category = message.Category.CategoryName.ToLower();
 
-        <a href="#" class="mail-row @(message.IsRead ? "" : "unread")">
+        <a asp-action="MessageDetail" asp-route-id="@message.MessageId" class="mail-row @(message.IsRead ? "" : "unread")">
             <span class="mail-dot"></span>
             <span class="mail-avatar avatar-@category">@message.SenderEmail[..1].ToUpper()</span>
             <span class="mail-sender">@message.SenderEmail</span>
