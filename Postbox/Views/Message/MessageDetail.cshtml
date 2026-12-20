@@ -22,7 +22,7 @@
             <span class="mail-avatar avatar-@category">@Model.SenderEmail[..1].ToUpper()</span>
             <div>
                 <div class="detail-from">@Model.SenderEmail</div>
-                <div class="detail-to">to me</div>
+                <div class="detail-to">to @(ViewBag.IsReceiver ? "me" : Model.ReceiverEmail)</div>
             </div>
         </div>
 

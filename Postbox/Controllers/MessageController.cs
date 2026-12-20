@@ -43,18 +43,20 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var message = await _context.Messages.Include(x => x.Category).FirstOrDefaultAsync(x => x.MessageId == id && x.ReceiverEmail == user.Email);
+            var message = await _context.Messages.Include(x => x.Category).FirstOrDefaultAsync(x => x.MessageId == id && (x.ReceiverEmail == user.Email || x.SenderEmail == user.Email));
 
             if (message == null)
             {
                 return NotFound();
             }
 
-            if (!message.IsRead)
+            if (!message.IsRead && message.ReceiverEmail == user.Email)
             {
                 message.IsRead = true;
                 await _context.SaveChangesAsync();
             }
+
+            ViewBag.IsReceiver = message.ReceiverEmail == user.Email;
 
             return View(message);
         }
@@ -120,6 +122,19 @@ namespace Postbox.Controllers
                 Text = x.CategoryName,
                 Value = x.CategoryId.ToString()
             }).ToList();
+        }
+
+        public async Task<IActionResult> Sendbox()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var messages = await _context.Messages.Include(x => x.Category).Where(x => x.SenderEmail == user.Email).OrderByDescending(x => x.SendDate).ToListAsync();
+            return View(messages);
         }
     }
 }

@@ -1,0 +1,31 @@
+﻿@model List<Postbox.Entities.Message>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Sent";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="inbox-header">
+    <h1>Sent</h1>
+    <span class="inbox-count">@Model.Count sent</span>
+</div>
+
+<div class="mail-list">
+    @foreach (var message in Model)
+    {
+        var category = message.Category.CategoryName.ToLower();
+
+        <a asp-action="MessageDetail" asp-route-id="@message.MessageId" class="mail-row">
+            <span class="mail-dot"></span>
+            <span class="mail-avatar avatar-@category">@message.ReceiverEmail[..1].ToUpper()</span>
+            <span class="mail-sender">To: @message.ReceiverEmail</span>
+            <span class="mail-text">
+                <span class="mail-subject">@message.Subject</span>
+                <span class="mail-snippet"> - @message.MessageDetail</span>
+            </span>
+            <span class="mail-tag tag-@category">@message.Category.CategoryName</span>
+            <span class="mail-date">@message.SendDate.ToString("MMM d", CultureInfo.InvariantCulture)</span>
+        </a>
+    }
+</div>
