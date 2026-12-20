@@ -151,7 +151,24 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var messages = await _context.Messages.Include(x => x.Category).Where(x => x.SenderEmail == user.Email).OrderByDescending(x => x.SendDate).ToListAsync();
+            var messages = await _context.Messages
+                .Where(x => x.SenderEmail == user.Email)
+                .OrderByDescending(x => x.SendDate)
+                .Join(_context.Users,
+                      message => message.ReceiverEmail,
+                      receiver => receiver.Email,
+                      (message, receiver) => new MessageListItemViewModel
+                      {
+                          MessageId = message.MessageId,
+                          ReceiverName = receiver.Name + " " + receiver.Surname,
+                          Subject = message.Subject,
+                          MessageDetail = message.MessageDetail,
+                          SendDate = message.SendDate,
+                          IsRead = message.IsRead,
+                          CategoryName = message.Category.CategoryName
+                      })
+                .ToListAsync();
+
             return View(messages);
         }
     }

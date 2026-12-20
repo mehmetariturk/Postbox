@@ -1,4 +1,4 @@
-﻿@model List<Postbox.Entities.Message>
+﻿@model List<Postbox.Models.MessageListItemViewModel>
 @using System.Globalization
 
 @{
@@ -14,17 +14,17 @@
 <div class="mail-list">
     @foreach (var message in Model)
     {
-        var category = message.Category.CategoryName.ToLower();
+        var category = message.CategoryName.ToLower();
 
         <a asp-action="MessageDetail" asp-route-id="@message.MessageId" class="mail-row">
             <span class="mail-dot"></span>
-            <span class="mail-avatar avatar-@category">@message.ReceiverEmail[..1].ToUpper()</span>
-            <span class="mail-sender">To: @message.ReceiverEmail</span>
+            <span class="mail-avatar avatar-@category">@message.ReceiverName[..1].ToUpper()</span>
+            <span class="mail-sender">To: @message.ReceiverName</span>
             <span class="mail-text">
                 <span class="mail-subject">@message.Subject</span>
                 <span class="mail-snippet"> - @message.MessageDetail</span>
             </span>
-            <span class="mail-tag tag-@category">@message.Category.CategoryName</span>
+            <span class="mail-tag tag-@category">@message.CategoryName</span>
             <span class="mail-date">@message.SendDate.ToString("MMM d", CultureInfo.InvariantCulture)</span>
         </a>
     }
