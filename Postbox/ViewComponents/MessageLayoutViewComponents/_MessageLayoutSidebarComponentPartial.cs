@@ -1,12 +1,34 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Postbox.Context;
+using Postbox.Entities;
 
 namespace Postbox.ViewComponents.MessageLayoutViewComponents
 {
     public class _MessageLayoutSidebarComponentPartial : ViewComponent
     {
-        public IViewComponentResult Invoke()
+        private readonly PostboxContext _context;
+        private readonly UserManager<AppUser> _userManager;
+
+        public _MessageLayoutSidebarComponentPartial(PostboxContext context, UserManager<AppUser> userManager)
         {
-            return View();
+            _context = context;
+            _userManager = userManager;
+        }
+
+        public async Task<IViewComponentResult> InvokeAsync()
+        {
+            var user = await _userManager.GetUserAsync(UserClaimsPrincipal);
+
+            if (user == null)
+            {
+                return View(0);
+            }
+
+            int unreadCount = await _context.Messages.Where(x => x.ReceiverEmail == user.Email && !x.IsRead).CountAsync();
+
+            return View(unreadCount);
         }
     }
 }

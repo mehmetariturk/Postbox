@@ -1,4 +1,6 @@
-﻿<aside class="app-sidebar">
+﻿@model int
+
+<aside class="app-sidebar">
     <div class="sidebar-brand">
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
             <rect width="32" height="32" rx="9" fill="#0E8FA8" />
@@ -15,7 +17,7 @@
 
     <nav>
         <ul class="sidebar-menu">
-            <li><a asp-controller="Message" asp-action="Inbox" class="sidebar-link active"><i class="bi bi-inbox"></i>Inbox<span class="sidebar-count">4</span></a></li>
+            <li><a asp-controller="Message" asp-action="Inbox" class="sidebar-link active"><i class="bi bi-inbox"></i>Inbox<span class="sidebar-count">@Model</span></a></li>
             <li><a asp-controller="Message" asp-action="Starred" class="sidebar-link"><i class="bi bi-star"></i>Starred</a></li>
             <li><a asp-controller="Message" asp-action="Sendbox" class="sidebar-link"><i class="bi bi-send"></i>Sent</a></li>
             <li><a asp-controller="Message" asp-action="Drafts" class="sidebar-link"><i class="bi bi-pencil"></i>Drafts</a></li>
