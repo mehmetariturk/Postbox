@@ -4,8 +4,18 @@
         <input type="search" placeholder="Search mail" aria-label="Search mail" />
     </form>
 
-    <div class="navbar-user">
-        @User.Identity?.Name
-        <span class="user-avatar">@User.Identity?.Name?[..1].ToUpper()</span>
+    <div class="navbar-user dropdown">
+        <button type="button" class="user-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            @User.Identity?.Name
+            <span class="user-avatar">@User.Identity?.Name?[..1].ToUpper()</span>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end user-menu">
+            <li>
+                <form asp-controller="Login" asp-action="LogOut" method="post">
+                    <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right"></i>Sign out</button>
+                </form>
+            </li>
+        </ul>
     </div>
 </header>

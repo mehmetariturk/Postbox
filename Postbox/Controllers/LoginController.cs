@@ -61,5 +61,14 @@ namespace Postbox.Controllers
 
             return View(userLoginViewModel);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> LogOut()
+        {
+            await _signInManager.SignOutAsync();
+
+            return RedirectToAction("SignIn", "Login");
+        }
     }
 }
