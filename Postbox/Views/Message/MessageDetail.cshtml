@@ -6,6 +6,9 @@
     Layout = "~/Views/MessageLayout/Index.cshtml";
 
     var category = Model.Category.CategoryName.ToLower();
+
+    string senderName = ViewBag.SenderName;
+    string receiverName = ViewBag.ReceiverName;
 }
 
 <div class="detail-card">
@@ -19,10 +22,10 @@
         <h1>@Model.Subject</h1>
 
         <div class="detail-meta">
-            <span class="mail-avatar avatar-@category">@Model.SenderEmail[..1].ToUpper()</span>
+            <span class="mail-avatar avatar-@category">@senderName[..1].ToUpper()</span>
             <div>
-                <div class="detail-from">@Model.SenderEmail</div>
-                <div class="detail-to">to @(ViewBag.IsReceiver ? "me" : Model.ReceiverEmail)</div>
+                <div class="detail-from">@senderName</div>
+                <div class="detail-to">to @(ViewBag.IsReceiver ? "me" : receiverName)</div>
             </div>
         </div>
 

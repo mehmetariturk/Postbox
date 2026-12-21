@@ -74,6 +74,14 @@ namespace Postbox.Controllers
                 await _context.SaveChangesAsync();
             }
 
+            var sender = await _userManager.FindByEmailAsync(message.SenderEmail);
+
+            var receiver = await _userManager.FindByEmailAsync(message.ReceiverEmail);
+
+            ViewBag.SenderName = sender != null ? (sender.Name + " " + sender.Surname) : message.SenderEmail;
+
+            ViewBag.ReceiverName = receiver != null ? (receiver.Name + " " + receiver.Surname) : message.ReceiverEmail;
+
             ViewBag.IsReceiver = message.ReceiverEmail == user.Email;
 
             return View(message);
