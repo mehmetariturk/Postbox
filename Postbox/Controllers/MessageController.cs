@@ -21,7 +21,7 @@ namespace Postbox.Controllers
             _userManager = userManager;
         }
 
-        public async Task<IActionResult> Inbox()
+        public async Task<IActionResult> Inbox(string? search)
         {
             var user = await _userManager.GetUserAsync(User);
 
@@ -30,23 +30,32 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var messages = await _context.Messages
-                 .Where(x => x.ReceiverEmail == user.Email)
-                 .OrderByDescending(x => x.SendDate)
-                 .Join(_context.Users,
-                       message => message.SenderEmail,
-                       sender => sender.Email,
-                       (message, sender) => new MessageListItemViewModel
-                       {
-                           MessageId = message.MessageId,
-                           SenderName = sender.Name + " " + sender.Surname,
-                           Subject = message.Subject,
-                           MessageDetail = message.MessageDetail,
-                           SendDate = message.SendDate,
-                           IsRead = message.IsRead,
-                           CategoryName = message.Category.CategoryName
-                       })
-                 .ToListAsync();
+            var query = _context.Messages
+                .Where(x => x.ReceiverEmail == user.Email)
+                .Join(_context.Users,
+                      message => message.SenderEmail,
+                      sender => sender.Email,
+                      (message, sender) => new MessageListItemViewModel
+                      {
+                          MessageId = message.MessageId,
+                          SenderName = sender.Name + " " + sender.Surname,
+                          Subject = message.Subject,
+                          MessageDetail = message.MessageDetail,
+                          SendDate = message.SendDate,
+                          IsRead = message.IsRead,
+                          CategoryName = message.Category.CategoryName
+                      });
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(x => x.Subject.Contains(search)
+                                      || x.MessageDetail.Contains(search)
+                                      || x.SenderName.Contains(search));
+            }
+
+            var messages = await query
+                .OrderByDescending(x => x.SendDate)
+                .ToListAsync();
             
             
             return View(messages);

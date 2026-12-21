@@ -1,7 +1,7 @@
 ﻿<header class="app-navbar">
-    <form class="navbar-search" role="search">
+    <form asp-controller="Message" asp-action="Inbox" method="get" class="navbar-search" role="search">
         <i class="bi bi-search"></i>
-        <input type="search" placeholder="Search mail" aria-label="Search mail" />
+        <input type="search" name="search" value="@Context.Request.Query["search"]" placeholder="Search mail" aria-label="Search mail" />
     </form>
 
     <div class="navbar-user dropdown">
