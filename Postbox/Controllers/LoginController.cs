@@ -19,6 +19,11 @@ namespace Postbox.Controllers
         [HttpGet]
         public IActionResult SignIn()
         {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Inbox", "Message");
+            }
+
             return View();
         }
 
