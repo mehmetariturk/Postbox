@@ -96,6 +96,33 @@ namespace Postbox.Controllers
             return View(message);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> MarkAsUnread(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var message = await _context.Messages.FirstOrDefaultAsync(x => x.MessageId == id && x.ReceiverEmail == user.Email);
+
+            if (message == null)
+            {
+                return NotFound();
+            }
+
+            if (message.IsRead == true)
+            {
+                message.IsRead = false;
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction("Inbox", "Message");
+        }
+
         [HttpGet]
         public async Task<IActionResult> CreateMessage()
         {
