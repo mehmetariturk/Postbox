@@ -33,10 +33,10 @@
     </div>
 
     <div class="detail-footer">
-        <a href="#" class="btn-reply"><i class="bi bi-reply"></i>Reply</a>
-
         @if (ViewBag.IsReceiver)
         {
+            <a asp-action="Reply" asp-route-id="@Model.MessageId" class="btn-reply"><i class="bi bi-reply"></i>Reply</a>
+
             <form asp-action="MarkAsUnread" asp-route-id="@Model.MessageId" method="post">
                 <button type="submit" class="btn-reply"><i class="bi bi-envelope"></i>Mark as unread</button>
             </form>
