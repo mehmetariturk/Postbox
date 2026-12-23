@@ -152,6 +152,34 @@ namespace Postbox.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> Forward(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var message = await _context.Messages.FirstOrDefaultAsync(x => x.MessageId == id && (x.ReceiverEmail == user.Email || x.SenderEmail == user.Email));
+
+            if (message == null)
+            {
+                return NotFound();
+            }
+
+            var model = new CreateMessageViewModel
+            {
+                Subject = message.Subject.StartsWith("Fwd: ") ? message.Subject : "Fwd: " + message.Subject,
+                MessageDetail = message.MessageDetail
+            };
+
+            await LoadCategories();
+
+            return View("CreateMessage", model);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> CreateMessage()
         {
             await LoadCategories();

@@ -36,7 +36,12 @@
         @if (ViewBag.IsReceiver)
         {
             <a asp-action="Reply" asp-route-id="@Model.MessageId" class="btn-reply"><i class="bi bi-reply"></i>Reply</a>
+        }
 
+        <a asp-action="Forward" asp-route-id="@Model.MessageId" class="btn-reply"><i class="bi bi-forward"></i>Forward</a>
+
+        @if (ViewBag.IsReceiver)
+        {
             <form asp-action="MarkAsUnread" asp-route-id="@Model.MessageId" method="post">
                 <button type="submit" class="btn-reply"><i class="bi bi-envelope"></i>Mark as unread</button>
             </form>
