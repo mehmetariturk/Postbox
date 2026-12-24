@@ -13,5 +13,6 @@ namespace Postbox.Context
 
         public DbSet<Message> Messages { get; set; }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<UserMessage> UserMessages { get; set; }
     }
 }
