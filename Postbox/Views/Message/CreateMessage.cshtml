@@ -18,7 +18,16 @@
         <div class="row g-3">
             <div class="col-md-8">
                 <label asp-for="ReceiverEmail" class="form-label">To</label>
-                <input asp-for="ReceiverEmail" class="form-control" placeholder="name@example.com" />
+                <input asp-for="ReceiverEmail" class="form-control" placeholder="name@example.com" list="contacts" autocomplete="off" />
+                @if (ViewBag.Contacts != null)
+                {
+                    <datalist id="contacts">
+                        @foreach (var contact in ViewBag.Contacts)
+                        {
+                            <option value="@contact.Value">@contact.Text</option>
+                        }
+                    </datalist>
+                }
                 <span asp-validation-for="ReceiverEmail" class="text-danger"></span>
             </div>
 

@@ -148,6 +148,8 @@ namespace Postbox.Controllers
 
             await LoadCategories();
 
+            await LoadContacts();
+
             return View("CreateMessage", model);
         }
 
@@ -176,6 +178,8 @@ namespace Postbox.Controllers
 
             await LoadCategories();
 
+            await LoadContacts();
+
             return View("CreateMessage", model);
         }
 
@@ -183,6 +187,8 @@ namespace Postbox.Controllers
         public async Task<IActionResult> CreateMessage()
         {
             await LoadCategories();
+
+            await LoadContacts();
 
             return View();
         }
@@ -194,6 +200,9 @@ namespace Postbox.Controllers
             if (!ModelState.IsValid)
             {
                 await LoadCategories();
+
+                await LoadContacts();
+
                 return View(createMessageViewModel);
             }
 
@@ -203,6 +212,9 @@ namespace Postbox.Controllers
             {
                 ModelState.AddModelError("ReceiverEmail", "No user found with the provided email address.");
                 await LoadCategories();
+
+                await LoadContacts();
+
                 return View(createMessageViewModel);
             }
 
@@ -239,6 +251,33 @@ namespace Postbox.Controllers
             {
                 Text = x.CategoryName,
                 Value = x.CategoryId.ToString()
+            }).ToList();
+        }
+
+        private async Task LoadContacts()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return;
+            }
+
+            var emails = await _context.Messages
+                .Where(x => x.ReceiverEmail == user.Email || x.SenderEmail == user.Email)
+                .Select(x => x.SenderEmail == user.Email ? x.ReceiverEmail : x.SenderEmail)
+                .Distinct()
+                .ToListAsync();
+
+            var contacts = await _context.Users
+                .Where(x => emails.Contains(x.Email))
+                .ToListAsync();
+
+            ViewBag.Contacts = contacts.Select(x => new SelectListItem
+            {
+                Text = x.Name + " " + x.Surname,
+                Value = x.Email
+                
             }).ToList();
         }
 
