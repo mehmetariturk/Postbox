@@ -24,6 +24,7 @@ namespace Postbox.Controllers
             return View();
         }
 
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> SignUp(UserRegisterViewModel userRegisterViewModel)
         {
@@ -69,6 +70,7 @@ namespace Postbox.Controllers
             return View(confirmMailViewModel);
         }
 
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> ConfirmMail(ConfirmMailViewModel confirmMailViewModel)
         {
@@ -99,6 +101,7 @@ namespace Postbox.Controllers
             return RedirectToAction("SignIn", "Login");
         }
 
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> ResendCode(string email)
         {

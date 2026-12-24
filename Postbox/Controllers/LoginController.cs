@@ -27,6 +27,7 @@ namespace Postbox.Controllers
             return View();
         }
 
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> SignIn(UserLoginViewModel userLoginViewModel)
         {
