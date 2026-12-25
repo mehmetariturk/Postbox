@@ -301,22 +301,24 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var messages = await _context.Messages
-                .Where(x => x.SenderEmail == user.Email)
-                .OrderByDescending(x => x.SendDate)
+            var query = _context.UserMessages
+                .Where(x => x.AppUserId == user.Id && x.IsSender && !x.IsDeleted)
                 .Join(_context.Users,
-                      message => message.ReceiverEmail,
+                      userMessage => userMessage.Message.ReceiverEmail,
                       receiver => receiver.Email,
-                      (message, receiver) => new MessageListItemViewModel
+                      (userMessage, receiver) => new MessageListItemViewModel
                       {
-                          MessageId = message.MessageId,
+                          MessageId = userMessage.MessageId,
                           ReceiverName = receiver.Name + " " + receiver.Surname,
-                          Subject = message.Subject,
-                          MessageDetail = message.MessageDetail,
-                          SendDate = message.SendDate,
-                          IsRead = message.IsRead,
-                          CategoryName = message.Category.CategoryName
-                      })
+                          Subject = userMessage.Message.Subject,
+                          MessageDetail = userMessage.Message.MessageDetail,
+                          SendDate = userMessage.Message.SendDate,
+                          CategoryName = userMessage.Message.Category.CategoryName
+                      });
+                
+
+            var messages = await query
+                .OrderByDescending(x => x.SendDate)
                 .ToListAsync();
 
             return View(messages);
