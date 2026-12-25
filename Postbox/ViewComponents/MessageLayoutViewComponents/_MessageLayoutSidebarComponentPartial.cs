@@ -26,7 +26,9 @@ namespace Postbox.ViewComponents.MessageLayoutViewComponents
                 return View(0);
             }
 
-            int unreadCount = await _context.Messages.Where(x => x.ReceiverEmail == user.Email && !x.IsRead).CountAsync();
+            int unreadCount = await _context.UserMessages
+                .Where(x => x.AppUserId == user.Id && !x.IsSender && !x.IsDeleted && !x.IsRead)
+                .CountAsync();
 
             return View(unreadCount);
         }

@@ -30,20 +30,20 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var query = _context.Messages
-                .Where(x => x.ReceiverEmail == user.Email)
+            var query = _context.UserMessages
+                .Where(x => x.AppUserId == user.Id && !x.IsSender && !x.IsDeleted)
                 .Join(_context.Users,
-                      message => message.SenderEmail,
+                      userMessage => userMessage.Message.SenderEmail,
                       sender => sender.Email,
-                      (message, sender) => new MessageListItemViewModel
+                      (userMessage, sender) => new MessageListItemViewModel
                       {
-                          MessageId = message.MessageId,
+                          MessageId = userMessage.Message.MessageId,
                           SenderName = sender.Name + " " + sender.Surname,
-                          Subject = message.Subject,
-                          MessageDetail = message.MessageDetail,
-                          SendDate = message.SendDate,
-                          IsRead = message.IsRead,
-                          CategoryName = message.Category.CategoryName
+                          Subject = userMessage.Message.Subject,
+                          MessageDetail = userMessage.Message.MessageDetail,
+                          SendDate = userMessage.Message.SendDate,
+                          IsRead = userMessage.IsRead,
+                          CategoryName = userMessage.Message.Category.CategoryName
                       });
 
             if (!string.IsNullOrWhiteSpace(search))
@@ -70,16 +70,21 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var message = await _context.Messages.Include(x => x.Category).FirstOrDefaultAsync(x => x.MessageId == id && (x.ReceiverEmail == user.Email || x.SenderEmail == user.Email));
+            var userMessage = await _context.UserMessages
+                .Include(x => x.Message)
+                .ThenInclude(x => x.Category)
+                .FirstOrDefaultAsync(x => x.MessageId == id && x.AppUserId == user.Id);
 
-            if (message == null)
+            if (userMessage == null)
             {
                 return NotFound();
             }
 
-            if (!message.IsRead && message.ReceiverEmail == user.Email)
+            var message = userMessage.Message;
+
+            if (!userMessage.IsRead)
             {
-                message.IsRead = true;
+                userMessage.IsRead = true;
                 await _context.SaveChangesAsync();
             }
 
@@ -107,16 +112,17 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var message = await _context.Messages.FirstOrDefaultAsync(x => x.MessageId == id && x.ReceiverEmail == user.Email);
+            var userMessage = await _context.UserMessages
+                .FirstOrDefaultAsync(x => x.MessageId == id && x.AppUserId == user.Id && !x.IsSender);
 
-            if (message == null)
+            if (userMessage == null)
             {
                 return NotFound();
             }
 
-            if (message.IsRead == true)
+            if (userMessage.IsRead == true)
             {
-                message.IsRead = false;
+                userMessage.IsRead = false;
                 await _context.SaveChangesAsync();
             }
 
