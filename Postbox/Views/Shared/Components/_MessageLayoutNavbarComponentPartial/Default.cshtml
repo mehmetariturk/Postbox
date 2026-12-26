@@ -1,6 +1,10 @@
-﻿<header class="app-navbar">
-    <form asp-controller="Message" asp-action="Inbox" method="get" class="navbar-search" role="search">
-        <i class="bi bi-search"></i>
+﻿@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var searchAction = action == "Sendbox" ? "Sendbox" : "Inbox";
+}
+
+<header class="app-navbar">
+    <form asp-controller="Message" asp-action="@searchAction" method="get" class="navbar-search" role="search">
         <input type="search" name="search" value="@Context.Request.Query["search"]" placeholder="Search mail" aria-label="Search mail" />
     </form>
 

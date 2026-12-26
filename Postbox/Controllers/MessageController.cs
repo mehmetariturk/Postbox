@@ -292,7 +292,7 @@ namespace Postbox.Controllers
             }).ToList();
         }
 
-        public async Task<IActionResult> Sendbox()
+        public async Task<IActionResult> Sendbox(string? search)
         {
             var user = await _userManager.GetUserAsync(User);
 
@@ -316,6 +316,12 @@ namespace Postbox.Controllers
                           CategoryName = userMessage.Message.Category.CategoryName
                       });
                 
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(x => x.Subject.Contains(search)
+                                      || x.MessageDetail.Contains(search)
+                                      || x.ReceiverName.Contains(search));
+            }
 
             var messages = await query
                 .OrderByDescending(x => x.SendDate)
