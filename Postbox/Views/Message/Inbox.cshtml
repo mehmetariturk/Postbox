@@ -13,7 +13,7 @@
 
 <div class="inbox-header">
     <h1>Inbox</h1>
-    <span class="inbox-count">@Model.Count(x => !x.IsRead) unread</span>
+    <span class="inbox-count">@Model.Count messages, @Model.Count(x => !x.IsRead) unread</span>
 </div>
 
 <div class="mail-list">
