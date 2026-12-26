@@ -239,7 +239,6 @@ namespace Postbox.Controllers
                 MessageDetail = createMessageViewModel.MessageDetail,
                 CategoryId = createMessageViewModel.CategoryId,
                 SendDate = DateTime.Now,
-                IsRead = false,
                 UserMessages = new List<UserMessage>
                 {
                     new UserMessage { AppUserId = sender.Id, IsSender = true, IsRead = true },
