@@ -30,6 +30,10 @@ namespace Postbox.ViewComponents.MessageLayoutViewComponents
                 .Where(x => x.AppUserId == user.Id && !x.IsSender && !x.IsDeleted && !x.IsRead)
                 .CountAsync();
 
+            ViewBag.StarredCount = await _context.UserMessages
+                .Where(x => x.AppUserId == user.Id && !x.IsDeleted && x.IsStarred)
+                .CountAsync();
+
             return View(unreadCount);
         }
     }

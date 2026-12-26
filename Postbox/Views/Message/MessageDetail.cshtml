@@ -40,6 +40,12 @@
 
         <a asp-action="Forward" asp-route-id="@Model.MessageId" class="btn-reply"><i class="bi bi-forward"></i>Forward</a>
 
+        <form asp-action="ToggleStar" asp-route-id="@Model.MessageId" method="post">
+            <button type="submit" class="btn-reply">
+                <i class="bi @(ViewBag.IsStarred ? "bi-star-fill" : "bi-star")"></i>@(ViewBag.IsStarred ? "Unstar" : "Star")
+            </button>
+        </form>
+
         @if (ViewBag.IsReceiver)
         {
             <form asp-action="MarkAsUnread" asp-route-id="@Model.MessageId" method="post">

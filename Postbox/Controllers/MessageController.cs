@@ -98,6 +98,8 @@ namespace Postbox.Controllers
 
             ViewBag.IsReceiver = message.ReceiverEmail == user.Email;
 
+            ViewBag.IsStarred = userMessage.IsStarred;
+
             return View(message);
         }
 
@@ -127,6 +129,65 @@ namespace Postbox.Controllers
             }
 
             return RedirectToAction("Inbox", "Message");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Starred()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var query = _context.UserMessages
+                .Where(x => x.AppUserId == user.Id && !x.IsDeleted && x.IsStarred)
+                .Join(_context.Users,
+                      userMessage => userMessage.Message.SenderEmail,
+                      sender => sender.Email,
+                      (userMessage, sender) => new MessageListItemViewModel
+                      {
+                          MessageId = userMessage.MessageId,
+                          SenderName = sender.Name + " " + sender.Surname,
+                          Subject = userMessage.Message.Subject,
+                          MessageDetail = userMessage.Message.MessageDetail,
+                          SendDate = userMessage.Message.SendDate,
+                          IsRead = userMessage.IsRead,
+                          CategoryName = userMessage.Message.Category.CategoryName
+                      });
+            
+            var messages = await query
+                .OrderByDescending(x => x.SendDate)
+                .ToListAsync();
+
+            return View(messages);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleStar(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var userMessage = await _context.UserMessages
+                .FirstOrDefaultAsync(x => x.MessageId == id && x.AppUserId == user.Id);
+
+            if (userMessage == null)
+            {
+                return NotFound();
+            }
+
+            userMessage.IsStarred = !userMessage.IsStarred;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("MessageDetail", new { id });
         }
 
         [HttpGet]

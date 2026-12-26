@@ -1,0 +1,31 @@
+﻿@model List<Postbox.Models.MessageListItemViewModel>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Starred";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="inbox-header">
+    <h1>Starred</h1>
+    <span class="inbox-count">@Model.Count starred</span>
+</div>
+
+<div class="mail-list">
+    @foreach (var message in Model)
+    {
+        var category = message.CategoryName.ToLower();
+
+        <a asp-action="MessageDetail" asp-route-id="@message.MessageId" class="mail-row @(message.IsRead ? "" : "unread")">
+            <i class="bi bi-star-fill"></i>
+            <span class="mail-avatar avatar-@category">@message.SenderName[..1].ToUpper()</span>
+            <span class="mail-sender">@message.SenderName</span>
+            <span class="mail-text">
+                <span class="mail-subject">@message.Subject</span>
+                <span class="mail-snippet"> - @message.MessageDetail</span>
+            </span>
+            <span class="mail-tag tag-@category">@message.CategoryName</span>
+            <span class="mail-date">@message.SendDate.ToString("MMM d", CultureInfo.InvariantCulture)</span>
+        </a>
+    }
+</div>

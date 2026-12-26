@@ -21,7 +21,7 @@
     <nav>
         <ul class="sidebar-menu">
             <li><a asp-controller="Message" asp-action="Inbox" class="sidebar-link @(action == "Inbox" ? "active" : "")"><i class="bi bi-inbox"></i>Inbox<span class="sidebar-count">@Model</span></a></li>
-            <li><a asp-controller="Message" asp-action="Starred" class="sidebar-link"><i class="bi bi-star"></i>Starred</a></li>
+            <li><a asp-controller="Message" asp-action="Starred" class="sidebar-link @(action == "Starred" ? "active" : "")"><i class="bi bi-star"></i>Starred<span class="sidebar-count">@ViewBag.StarredCount</span></a></li>
             <li><a asp-controller="Message" asp-action="Sendbox" class="sidebar-link @(action == "Sendbox" ? "active" : "")"><i class="bi bi-send"></i>Sent</a></li>
             <li><a asp-controller="Message" asp-action="Drafts" class="sidebar-link"><i class="bi bi-pencil"></i>Drafts</a></li>
             <li><a asp-controller="Message" asp-action="Trash" class="sidebar-link"><i class="bi bi-trash3"></i>Trash</a></li>
