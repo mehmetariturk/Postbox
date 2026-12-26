@@ -5,6 +5,7 @@
 
 <header class="app-navbar">
     <form asp-controller="Message" asp-action="@searchAction" method="get" class="navbar-search" role="search">
+        <i class="bi bi-search"></i>
         <input type="search" name="search" value="@Context.Request.Query["search"]" placeholder="Search mail" aria-label="Search mail" />
     </form>
 
