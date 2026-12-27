@@ -46,6 +46,12 @@
             </button>
         </form>
 
+        <form asp-action="MoveToTrash" asp-route-id="@Model.MessageId" method="post">
+            <button type="submit" class="btn-reply">
+                <i class="bi bi-trash3"></i>Delete
+            </button>
+        </form>
+
         @if (ViewBag.IsReceiver)
         {
             <form asp-action="MarkAsUnread" asp-route-id="@Model.MessageId" method="post">

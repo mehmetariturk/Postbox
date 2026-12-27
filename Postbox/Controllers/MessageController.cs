@@ -190,6 +190,65 @@ namespace Postbox.Controllers
             return RedirectToAction("MessageDetail", new { id });
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> MoveToTrash(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var userMessage = await _context.UserMessages
+                .FirstOrDefaultAsync(x => x.MessageId == id && x.AppUserId == user.Id);
+
+            if (userMessage == null)
+            {
+                return NotFound();
+            }
+
+            userMessage.IsDeleted = true;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(userMessage.IsSender ? "Sendbox" : "Inbox");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Trash()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var query = _context.UserMessages
+                .Where(x => x.AppUserId == user.Id && x.IsDeleted)
+                .Join(_context.Users,
+                      userMessage => userMessage.Message.SenderEmail,
+                      sender => sender.Email,
+                      (userMessage, sender) => new MessageListItemViewModel
+                      {
+                          MessageId = userMessage.MessageId,
+                          SenderName = sender.Name + " " + sender.Surname,
+                          Subject = userMessage.Message.Subject,
+                          MessageDetail = userMessage.Message.MessageDetail,
+                          SendDate = userMessage.Message.SendDate,
+                          IsRead = userMessage.IsRead,
+                          CategoryName = userMessage.Message.Category.CategoryName
+                      });
+
+            var messages = await query
+                .OrderByDescending(x => x.SendDate)
+                .ToListAsync();
+
+            return View(messages);
+        }
+
         [HttpGet]
         public async Task<IActionResult> Reply(int id)
         {
