@@ -277,6 +277,32 @@ namespace Postbox.Controllers
             return RedirectToAction("Trash", "Message");
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePermanently(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var userMessage = await _context.UserMessages
+                .FirstOrDefaultAsync(x => x.MessageId == id && x.AppUserId == user.Id && x.IsDeleted);
+
+            if (userMessage == null)
+            {
+                return NotFound();
+            }
+
+            _context.UserMessages.Remove(userMessage);
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Trash", "Message");
+        }
+
         [HttpGet]
         public async Task<IActionResult> Reply(int id)
         {
