@@ -1,0 +1,36 @@
+﻿@model List<Postbox.Entities.Draft>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Drafts";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="inbox-header">
+    <h1>Drafts</h1>
+    <span class="inbox-count">@Model.Count drafts</span>
+</div>
+
+<div class="mail-list">
+    @foreach (var draft in Model)
+    {
+        <a asp-action="Edit" asp-route-id="@draft.DraftId" class="mail-row">
+            <i class="bi bi-pencil"></i>
+            <span class="mail-sender">@(draft.ReceiverEmail ?? "No recipient")</span>
+            <span class="mail-text">
+                <span class="mail-subject">@(draft.Subject ?? "No subject")</span>
+                <span class="mail-snippet"> @draft.MessageDetail</span>
+            </span>
+            @if (draft.Category != null)
+            {
+                <span class="mail-tag tag-@draft.Category.CategoryName.ToLower()">@draft.Category.CategoryName</span>
+            }
+            <span class="mail-date">@draft.UpdatedDate.ToString("MMM d", CultureInfo.InvariantCulture)</span>
+        </a>
+    }
+</div>

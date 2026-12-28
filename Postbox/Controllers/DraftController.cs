@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Postbox.Context;
 using Postbox.Entities;
 using Postbox.Models;
@@ -19,6 +20,24 @@ namespace Postbox.Controllers
             _userManager = userManager;
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var drafts = await _context.Drafts
+                .Include(x => x.Category)
+                .Where(x => x.AppUserId == user.Id)
+                .OrderByDescending(x => x.UpdatedDate)
+                .ToListAsync();
+                       
+            return View(drafts);
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -47,7 +66,7 @@ namespace Postbox.Controllers
 
             TempData["Success"] = "Draft saved";
 
-            return RedirectToAction("Inbox", "Message");
+            return RedirectToAction("Index");
         }
     }
 }
