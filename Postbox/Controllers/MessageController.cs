@@ -187,25 +187,7 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var query = _context.UserMessages
-                .Where(x => x.AppUserId == user.Id && x.IsDeleted)
-                .Join(_context.Users,
-                      userMessage => userMessage.Message.SenderEmail,
-                      sender => sender.Email,
-                      (userMessage, sender) => new MessageListItemViewModel
-                      {
-                          MessageId = userMessage.MessageId,
-                          SenderName = sender.Name + " " + sender.Surname,
-                          Subject = userMessage.Message.Subject,
-                          MessageDetail = userMessage.Message.MessageDetail,
-                          SendDate = userMessage.Message.SendDate,
-                          IsRead = userMessage.IsRead,
-                          CategoryName = userMessage.Message.Category.CategoryName
-                      });
-
-            var messages = await query
-                .OrderByDescending(x => x.SendDate)
-                .ToListAsync();
+            var messages = await _messageService.GetTrashAsync(user.Id);
 
             return View(messages);
         }

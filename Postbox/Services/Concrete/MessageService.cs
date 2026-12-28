@@ -101,5 +101,30 @@ namespace Postbox.Services.Concrete
 
             return messages;
         }
+
+        public async Task<List<MessageListItemViewModel>> GetTrashAsync(string userId)
+        {
+            var query = _context.UserMessages
+                .Where(x => x.AppUserId == userId && x.IsDeleted)
+                .Join(_context.Users,
+                      userMessage => userMessage.Message.SenderEmail,
+                      sender => sender.Email,
+                      (userMessage, sender) => new MessageListItemViewModel
+                      {
+                          MessageId = userMessage.MessageId,
+                          SenderName = sender.Name + " " + sender.Surname,
+                          Subject = userMessage.Message.Subject,
+                          MessageDetail = userMessage.Message.MessageDetail,
+                          SendDate = userMessage.Message.SendDate,
+                          IsRead = userMessage.IsRead,
+                          CategoryName = userMessage.Message.Category.CategoryName
+                      });
+
+            var messages = await query
+                .OrderByDescending(x => x.SendDate)
+                .ToListAsync();
+
+            return messages;
+        }
     }
 }
