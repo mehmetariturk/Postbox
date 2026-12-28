@@ -342,6 +342,9 @@ namespace Postbox.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -360,6 +363,8 @@ namespace Postbox.Migrations
                     b.HasKey("UserMessageId");
 
                     b.HasIndex("AppUserId");
+
+                    b.HasIndex("CategoryId");
 
                     b.HasIndex("MessageId");
 
@@ -453,6 +458,10 @@ namespace Postbox.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Postbox.Entities.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId");
+
                     b.HasOne("Postbox.Entities.Message", "Message")
                         .WithMany("UserMessages")
                         .HasForeignKey("MessageId")
@@ -460,6 +469,8 @@ namespace Postbox.Migrations
                         .IsRequired();
 
                     b.Navigation("AppUser");
+
+                    b.Navigation("Category");
 
                     b.Navigation("Message");
                 });

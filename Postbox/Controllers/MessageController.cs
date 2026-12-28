@@ -449,8 +449,8 @@ namespace Postbox.Controllers
                 SendDate = DateTime.Now,
                 UserMessages = new List<UserMessage>
                 {
-                    new UserMessage { AppUserId = sender.Id, IsSender = true, IsRead = true },
-                    new UserMessage { AppUserId = receiver.Id, IsSender = false, IsRead = false },
+                    new UserMessage { AppUserId = sender.Id, IsSender = true, IsRead = true, CategoryId = createMessageViewModel.CategoryId },
+                    new UserMessage { AppUserId = receiver.Id, IsSender = false, IsRead = false, CategoryId = createMessageViewModel.CategoryId },
                 }
             };
 
