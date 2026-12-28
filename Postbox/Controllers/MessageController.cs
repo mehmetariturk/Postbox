@@ -455,6 +455,18 @@ namespace Postbox.Controllers
             };
 
             _context.Messages.Add(message);
+
+            if (createMessageViewModel.DraftId != null)
+            {
+               var draft = await _context.Drafts
+                    .FirstOrDefaultAsync(x => x.DraftId == createMessageViewModel.DraftId && x.AppUserId == sender.Id);
+
+                if (draft != null)
+                {
+                    _context.Drafts.Remove(draft);
+                }
+            }
+
             await _context.SaveChangesAsync();
 
             TempData["Success"] = "Message sent";
