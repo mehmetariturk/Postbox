@@ -56,6 +56,11 @@
         <button type="submit" class="btn-send"><i class="bi bi-send"></i>Send</button>
 
         <button type="submit" asp-controller="Draft" asp-action="Save" class="btn-reply" formnovalidate><i class="bi bi-pencil"></i>Save draft</button>
+
+        @if (Model?.DraftId != null)
+        {
+            <button type="submit" asp-controller="Draft" asp-action="Delete" asp-route-id="@Model.DraftId" class="btn-reply" formnovalidate onclick="return confirm('Delete this draft?');"><i class="bi bi-trash3"></i>Delete draft</button>
+        }
     </form>
 </div>
 

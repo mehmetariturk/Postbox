@@ -84,5 +84,31 @@ namespace Postbox.Controllers
 
             return RedirectToAction("Index");
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var draft = await _context.Drafts
+                .FirstOrDefaultAsync(x => x.DraftId == id && x.AppUserId == user.Id);
+
+            if (draft == null)
+            {
+                return NotFound();
+            }
+
+            _context.Drafts.Remove(draft);
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index", "Draft");
+        }
     }
 }
