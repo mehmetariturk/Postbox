@@ -6,5 +6,6 @@ namespace Postbox.Services.Abstract
     {
         Task<List<MessageListItemViewModel>> GetInboxAsync(string userId, string? search);
         Task<List<MessageListItemViewModel>> GetSentAsync(string userId, string? search);
+        Task<List<MessageListItemViewModel>> GetStarredAsync(string userId);
     }
 }
