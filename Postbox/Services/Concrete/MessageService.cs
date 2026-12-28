@@ -1,0 +1,49 @@
+﻿using Postbox.Context;
+using Postbox.Models;
+using Postbox.Services.Abstract;
+using Microsoft.EntityFrameworkCore;
+
+namespace Postbox.Services.Concrete
+{
+    public class MessageService : IMessageService
+    {
+        private readonly PostboxContext _context;
+
+        public MessageService(PostboxContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<MessageListItemViewModel>> GetInboxAsync(string userId, string? search)
+        {
+            var query = _context.UserMessages
+                .Where(x => x.AppUserId == userId && !x.IsSender && !x.IsDeleted)
+                .Join(_context.Users,
+                      userMessage => userMessage.Message.SenderEmail,
+                      sender => sender.Email,
+                      (userMessage, sender) => new MessageListItemViewModel
+                      {
+                          MessageId = userMessage.Message.MessageId,
+                          SenderName = sender.Name + " " + sender.Surname,
+                          Subject = userMessage.Message.Subject,
+                          MessageDetail = userMessage.Message.MessageDetail,
+                          SendDate = userMessage.Message.SendDate,
+                          IsRead = userMessage.IsRead,
+                          CategoryName = userMessage.Message.Category.CategoryName
+                      });
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(x => x.Subject.Contains(search)
+                                      || x.MessageDetail.Contains(search)
+                                      || x.SenderName.Contains(search));
+            }
+
+            var messages = await query
+                .OrderByDescending(x => x.SendDate)
+                .ToListAsync();
+
+            return messages;
+        }
+    }
+}
