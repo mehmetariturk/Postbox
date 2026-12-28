@@ -50,17 +50,33 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var draft = new Draft
-            {
-                AppUserId = user.Id,
-                ReceiverEmail = createMessageViewModel.ReceiverEmail,
-                Subject = createMessageViewModel.Subject,
-                MessageDetail = createMessageViewModel.MessageDetail,
-                CategoryId = createMessageViewModel.CategoryId == 0 ? null : createMessageViewModel.CategoryId,
-                UpdatedDate = DateTime.Now
-            };
+            Draft? draft;
 
-            _context.Drafts.Add(draft);
+            if (createMessageViewModel.DraftId == null)
+            {
+                draft = new Draft { AppUserId = user.Id };
+                _context.Drafts.Add(draft);
+            }
+            else
+            {
+                draft = await _context.Drafts
+                    .FirstOrDefaultAsync(x => x.DraftId == createMessageViewModel.DraftId && x.AppUserId == user.Id);
+
+                if (draft == null)
+                {
+                    return NotFound();
+                }
+            }
+
+            draft.ReceiverEmail = createMessageViewModel.ReceiverEmail;
+
+            draft.Subject = createMessageViewModel.Subject;
+
+            draft.MessageDetail = createMessageViewModel.MessageDetail;
+
+            draft.CategoryId = createMessageViewModel.CategoryId == 0 ? null : createMessageViewModel.CategoryId;
+
+            draft.UpdatedDate = DateTime.Now;
 
             await _context.SaveChangesAsync();
 

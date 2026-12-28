@@ -18,5 +18,6 @@ namespace Postbox.Models
 
         [Range(1, int.MaxValue, ErrorMessage = "Please select a category.")]
         public int CategoryId { get; set; }
+        public int? DraftId { get; set; }
     }
 }

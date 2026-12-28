@@ -12,6 +12,7 @@
 
     <form asp-action="CreateMessage" method="post" class="compose-form">
         <h1>New message</h1>
+        <input type="hidden" asp-for="DraftId" />
 
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 

@@ -304,6 +304,40 @@ namespace Postbox.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> EditDraft(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var draft = await _context.Drafts
+                .FirstOrDefaultAsync(x => x.DraftId == id && x.AppUserId == user.Id);
+
+            if (draft == null)
+            {
+                return NotFound();
+            }
+
+            var model = new CreateMessageViewModel
+            {
+                DraftId = draft.DraftId,
+                CategoryId = draft.CategoryId ?? 0,
+                MessageDetail = draft.MessageDetail,
+                Subject = draft.Subject,
+                ReceiverEmail = draft.ReceiverEmail
+            };
+
+            await LoadCategories();
+
+            await LoadContacts();
+
+            return View("CreateMessage", model);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> Reply(int id)
         {
             var user = await _userManager.GetUserAsync(User);

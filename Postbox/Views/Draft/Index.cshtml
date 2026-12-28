@@ -19,7 +19,7 @@
 <div class="mail-list">
     @foreach (var draft in Model)
     {
-        <a asp-action="Edit" asp-route-id="@draft.DraftId" class="mail-row">
+        <a asp-controller="Message" asp-action="EditDraft" asp-route-id="@draft.DraftId" class="mail-row">
             <i class="bi bi-pencil"></i>
             <span class="mail-sender">@(draft.ReceiverEmail ?? "No recipient")</span>
             <span class="mail-text">
