@@ -5,5 +5,6 @@ namespace Postbox.Services.Abstract
     public interface IMessageService
     {
         Task<List<MessageListItemViewModel>> GetInboxAsync(string userId, string? search);
+        Task<List<MessageListItemViewModel>> GetSentAsync(string userId, string? search);
     }
 }

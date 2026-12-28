@@ -497,31 +497,7 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var query = _context.UserMessages
-                .Where(x => x.AppUserId == user.Id && x.IsSender && !x.IsDeleted)
-                .Join(_context.Users,
-                      userMessage => userMessage.Message.ReceiverEmail,
-                      receiver => receiver.Email,
-                      (userMessage, receiver) => new MessageListItemViewModel
-                      {
-                          MessageId = userMessage.MessageId,
-                          ReceiverName = receiver.Name + " " + receiver.Surname,
-                          Subject = userMessage.Message.Subject,
-                          MessageDetail = userMessage.Message.MessageDetail,
-                          SendDate = userMessage.Message.SendDate,
-                          CategoryName = userMessage.Message.Category.CategoryName
-                      });
-                
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                query = query.Where(x => x.Subject.Contains(search)
-                                      || x.MessageDetail.Contains(search)
-                                      || x.ReceiverName.Contains(search));
-            }
-
-            var messages = await query
-                .OrderByDescending(x => x.SendDate)
-                .ToListAsync();
+            var messages = await _messageService.GetSentAsync(user.Id, search);
 
             return View(messages);
         }
