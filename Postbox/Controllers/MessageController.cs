@@ -49,7 +49,7 @@ namespace Postbox.Controllers
 
             var userMessage = await _context.UserMessages
                 .Include(x => x.Message)
-                .ThenInclude(x => x.Category)
+                .Include(x => x.Category)
                 .FirstOrDefaultAsync(x => x.MessageId == id && x.AppUserId == user.Id);
 
             if (userMessage == null)
@@ -78,6 +78,8 @@ namespace Postbox.Controllers
             ViewBag.IsStarred = userMessage.IsStarred;
 
             ViewBag.IsDeleted = userMessage.IsDeleted;
+
+            ViewBag.CategoryName = userMessage.Category?.CategoryName ?? "Other";
 
             return View(message);
         }

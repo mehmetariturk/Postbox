@@ -5,7 +5,8 @@
     ViewData["Title"] = Model.Subject;
     Layout = "~/Views/MessageLayout/Index.cshtml";
 
-    var category = Model.Category.CategoryName.ToLowerInvariant();
+    string categoryName = ViewBag.CategoryName;
+    var category = categoryName.ToLowerInvariant();
 
     string senderName = ViewBag.SenderName;
     string receiverName = ViewBag.ReceiverName;
@@ -18,7 +19,7 @@
     </div>
 
     <div class="detail-content">
-        <span class="mail-tag tag-@category">@Model.Category.CategoryName</span>
+        <span class="mail-tag tag-@category">@categoryName</span>
         <h1>@Model.Subject</h1>
 
         <div class="detail-meta">
