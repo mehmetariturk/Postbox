@@ -48,7 +48,7 @@ namespace Postbox.Services.Concrete
                           Subject = userMessage.Message.Subject,
                           MessageDetail = userMessage.Message.MessageDetail,
                           SendDate = userMessage.Message.SendDate,
-                          CategoryName = userMessage.Message.Category.CategoryName
+                          CategoryName = userMessage.Category.CategoryName
                       });
 
             if (!string.IsNullOrWhiteSpace(search))
@@ -98,7 +98,7 @@ namespace Postbox.Services.Concrete
                     MessageDetail = userMessage.Message.MessageDetail,
                     SendDate = userMessage.Message.SendDate,
                     IsRead = userMessage.IsRead,
-                    CategoryName = userMessage.Message.Category.CategoryName
+                    CategoryName = userMessage.Category.CategoryName
                 });
         }
     }
