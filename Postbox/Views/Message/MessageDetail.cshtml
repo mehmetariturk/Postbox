@@ -5,7 +5,7 @@
     ViewData["Title"] = Model.Subject;
     Layout = "~/Views/MessageLayout/Index.cshtml";
 
-    var category = Model.Category.CategoryName.ToLower();
+    var category = Model.Category.CategoryName.ToLowerInvariant();
 
     string senderName = ViewBag.SenderName;
     string receiverName = ViewBag.ReceiverName;

@@ -19,7 +19,7 @@
 <div class="mail-list">
     @foreach (var message in Model)
     {
-        var category = message.CategoryName.ToLower();
+        var category = message.CategoryName.ToLowerInvariant();
 
         <a asp-action="MessageDetail" asp-route-id="@message.MessageId" class="mail-row @(message.IsRead ? "" : "unread")">
             <span class="mail-dot"></span>

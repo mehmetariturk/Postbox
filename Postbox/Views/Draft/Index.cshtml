@@ -28,7 +28,7 @@
             </span>
             @if (draft.Category != null)
             {
-                <span class="mail-tag tag-@draft.Category.CategoryName.ToLower()">@draft.Category.CategoryName</span>
+                <span class="mail-tag tag-@draft.Category.CategoryName.ToLowerInvariant()">@draft.Category.CategoryName</span>
             }
             <span class="mail-date">@draft.UpdatedDate.ToString("MMM d", CultureInfo.InvariantCulture)</span>
         </a>
