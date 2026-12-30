@@ -85,6 +85,23 @@ namespace Postbox.Services.Concrete
                 .ToListAsync();
         }
 
+        public async Task<bool> ChangeCategoryAsync(string userId, int messageId, int categoryId)
+        {
+            var userMessage = await _context.UserMessages
+                .FirstOrDefaultAsync(x => x.AppUserId == userId && x.MessageId == messageId);
+
+            if (userMessage == null)
+            {
+                return false;
+            }
+
+            userMessage.CategoryId = categoryId;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
         private IQueryable<MessageListItemViewModel> ToListItems(IQueryable<UserMessage> userMessages)
         {
             return userMessages.Join(_context.Users,

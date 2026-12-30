@@ -81,6 +81,8 @@ namespace Postbox.Controllers
 
             ViewBag.CategoryName = userMessage.Category?.CategoryName ?? "Other";
 
+            await LoadCategories();
+
             return View(message);
         }
 
@@ -338,6 +340,28 @@ namespace Postbox.Controllers
             await LoadContacts();
 
             return View("CreateMessage", model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangeCategory(int id, int categoryId)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var changed = await
+                _messageService.ChangeCategoryAsync(user.Id, id, categoryId);
+
+            if (!changed)
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction("MessageDetail", new { id });
         }
 
         [HttpGet]
