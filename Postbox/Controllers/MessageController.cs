@@ -140,17 +140,12 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var userMessage = await _context.UserMessages
-                .FirstOrDefaultAsync(x => x.MessageId == id && x.AppUserId == user.Id);
+            var changed = await _messageService.ToggleStarAsync(user.Id, id);
 
-            if (userMessage == null)
+            if (!changed)
             {
                 return NotFound();
             }
-
-            userMessage.IsStarred = !userMessage.IsStarred;
-
-            await _context.SaveChangesAsync();
 
             return RedirectToAction("MessageDetail", new { id });
         }

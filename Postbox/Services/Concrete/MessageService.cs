@@ -112,6 +112,23 @@ namespace Postbox.Services.Concrete
                 .ToListAsync();
         }
 
+        public async Task<bool> ToggleStarAsync(string userId, int messageId)
+        {
+            var userMessage = await _context.UserMessages
+                .FirstOrDefaultAsync(x => x.MessageId == messageId && x.AppUserId == userId);
+
+            if (userMessage == null)
+            {
+                return false;
+            }
+
+            userMessage.IsStarred = !userMessage.IsStarred;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
         private IQueryable<MessageListItemViewModel> ToListItems(IQueryable<UserMessage> userMessages)
         {
             return userMessages.Join(_context.Users,
