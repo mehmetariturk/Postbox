@@ -10,5 +10,6 @@
         public string MessageDetail { get; set; }
         public bool IsRead { get; set; }
         public string CategoryName { get; set; }
+        public bool IsSender { get; set; }
     }
 }

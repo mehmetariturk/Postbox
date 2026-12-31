@@ -115,7 +115,7 @@ namespace Postbox.Services.Concrete
         private IQueryable<MessageListItemViewModel> ToListItems(IQueryable<UserMessage> userMessages)
         {
             return userMessages.Join(_context.Users,
-                userMessage => userMessage.Message.SenderEmail,
+                userMessage => userMessage.IsSender ? userMessage.Message.ReceiverEmail : userMessage.Message.SenderEmail,
                 sender => sender.Email,
                 (userMessage, sender) => new MessageListItemViewModel
                 {
@@ -125,6 +125,7 @@ namespace Postbox.Services.Concrete
                     MessageDetail = userMessage.Message.MessageDetail,
                     SendDate = userMessage.Message.SendDate,
                     IsRead = userMessage.IsRead,
+                    IsSender = userMessage.IsSender,
                     CategoryName = userMessage.Category.CategoryName
                 });
         }

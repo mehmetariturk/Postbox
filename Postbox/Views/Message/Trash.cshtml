@@ -19,7 +19,7 @@
         <a asp-action="MessageDetail" asp-route-id="@message.MessageId" class="mail-row">
             <span class="mail-dot"></span>
             <span class="mail-avatar avatar-@category">@message.SenderName[..1].ToUpper()</span>
-            <span class="mail-sender">@message.SenderName</span>
+            <span class="mail-sender">@(message.IsSender ? "To: " : "")@message.SenderName</span>
             <span class="mail-text">
                 <span class="mail-subject">@message.Subject</span>
                 <span class="mail-snippet"> - @message.MessageDetail</span>
