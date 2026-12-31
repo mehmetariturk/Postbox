@@ -353,8 +353,7 @@ namespace Postbox.Controllers
                 return RedirectToAction("SignIn", "Login");
             }
 
-            var changed = await
-                _messageService.ChangeCategoryAsync(user.Id, id, categoryId);
+            var changed = await _messageService.ChangeCategoryAsync(user.Id, id, categoryId);
 
             if (!changed)
             {
@@ -362,6 +361,31 @@ namespace Postbox.Controllers
             }
 
             return RedirectToAction("MessageDetail", new { id });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Label(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var category = await _context.Categories
+                .FirstOrDefaultAsync(x => x.CategoryId == id);
+
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.CategoryName = category.CategoryName;
+                
+            var categoryMessages = await _messageService.GetByCategoryAsync(user.Id, id);
+
+            return View(categoryMessages);
         }
 
         [HttpGet]

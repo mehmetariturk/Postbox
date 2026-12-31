@@ -102,6 +102,16 @@ namespace Postbox.Services.Concrete
             return true;
         }
 
+        public async Task<List<MessageListItemViewModel>> GetByCategoryAsync(string userId, int categoryId)
+        {
+            var categoryMessages = _context.UserMessages
+                .Where(x => x.AppUserId == userId && !x.IsDeleted && x.CategoryId == categoryId);
+
+            return await ToListItems(categoryMessages)
+                .OrderByDescending(x => x.SendDate)
+                .ToListAsync();
+        }
+
         private IQueryable<MessageListItemViewModel> ToListItems(IQueryable<UserMessage> userMessages)
         {
             return userMessages.Join(_context.Users,

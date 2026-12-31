@@ -19,6 +19,9 @@ namespace Postbox.ViewComponents.MessageLayoutViewComponents
 
         public async Task<IViewComponentResult> InvokeAsync()
         {
+            ViewBag.Labels = await _context.Categories
+                .ToListAsync();
+
             var user = await _userManager.GetUserAsync(UserClaimsPrincipal);
 
             if (user == null)

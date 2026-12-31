@@ -9,5 +9,6 @@ namespace Postbox.Services.Abstract
         Task<List<MessageListItemViewModel>> GetStarredAsync(string userId);
         Task<List<MessageListItemViewModel>> GetTrashAsync(string userId);
         Task<bool> ChangeCategoryAsync(string userId, int messageId, int categoryId);
+        Task<List<MessageListItemViewModel>> GetByCategoryAsync(string userId, int categoryId);
     }
 }

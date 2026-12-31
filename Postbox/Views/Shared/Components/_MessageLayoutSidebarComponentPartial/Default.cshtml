@@ -31,9 +31,16 @@
 
         <div class="sidebar-heading">Labels</div>
         <ul class="sidebar-menu">
-            <li><a href="#" class="sidebar-link"><span class="label-dot" style="background:#0E8FA8"></span>Work</a></li>
-            <li><a href="#" class="sidebar-link"><span class="label-dot" style="background:#F26B45"></span>Personal</a></li>
-            <li><a href="#" class="sidebar-link"><span class="label-dot" style="background:#E8B33D"></span>Family</a></li>
+            @foreach (Postbox.Entities.Category label in ViewBag.Labels)
+            {
+                var isActive = action == "Label" && ViewContext.RouteData.Values["id"]?.ToString() == label.CategoryId.ToString();
+
+                <li>
+                    <a asp-controller="Message" asp-action="Label" asp-route-id="@label.CategoryId" class="sidebar-link @(isActive ? "active" : "")">
+                        <span class="label-dot avatar-@label.CategoryName.ToLowerInvariant()"></span>@label.CategoryName
+                    </a>
+                </li>
+            }
         </ul>
     </nav>
 </aside>
