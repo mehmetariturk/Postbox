@@ -1,0 +1,61 @@
+﻿@model Postbox.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Profile";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="detail-card">
+    <form asp-action="Index" method="post" enctype="multipart/form-data" class="compose-form">
+        <h1>Profile</h1>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="profile-photo">
+            @if (string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <span class="profile-avatar">@Model.Name?[..1].ToUpper()</span>
+            }
+            else
+            {
+                <img src="@Model.ImageUrl" alt="Profile photo" class="profile-avatar" />
+            }
+
+            <div>
+                <label asp-for="Image" class="form-label">Photo</label>
+                <input asp-for="Image" type="file" accept=".jpg,.jpeg,.png" class="form-control" />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Name" class="form-label">Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Surname" class="form-label">Surname</label>
+                <input asp-for="Surname" class="form-control" />
+                <span asp-validation-for="Surname" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label for="profileEmail" class="form-label">Email</label>
+                <input id="profileEmail" value="@Model.Email" class="form-control" disabled />
+            </div>
+        </div>
+
+        <button type="submit" class="btn-send"><i class="bi bi-check-lg"></i>Save changes</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
